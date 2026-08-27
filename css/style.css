@@ -1,0 +1,353 @@
+/* =========================================================================
+   Académie éducative Les Lutins Joyeux — démo Vaelor Design
+   Archétype A10 · MANIFESTE : une suite d'écrans pleins, une idée par écran.
+   Signature : LE FIL DU LUTIN — un fil rouge qui serpente d'un bout à l'autre
+   de la page, avance au défilement, s'arrête sur chacune des quatre activités
+   et porte un petit chapeau de lutin à sa pointe.
+   Palette tirée du métier : vert forêt (les deux cours extérieures),
+   crème, ambre solaire, rouge lutin.
+   ========================================================================= */
+
+:root{
+  --vert:        #14301F;
+  --vert-2:      #1D4029;
+  --vert-3:      #2F5A3C;
+  --creme:       #FFF7EA;
+  --soleil:      #FFEFCF;
+  --ambre:       #FFB627;
+  --rouge:       #E4573D;
+  --clair:       #D8E4D5;   /* texte secondaire sur fond vert  — 10,9:1 */
+  --sombre:      #3E5A46;   /* texte secondaire sur fond crème —  7,1:1 */
+
+  --titre: 'Unbounded', 'Trebuchet MS', system-ui, sans-serif;
+  --texte: 'Manrope', 'Segoe UI', system-ui, sans-serif;
+
+  --h-entete: 60px;
+  --fil-w: 62px;            /* largeur de la gouttière où court le fil */
+  --marge-d: 20px;
+}
+
+@media (min-width: 700px){  :root{ --fil-w: 132px; --marge-d: 32px; --h-entete: 66px; } }
+@media (min-width: 1100px){ :root{ --fil-w: 208px; --marge-d: 48px; } }
+
+*, *::before, *::after{ box-sizing: border-box; }
+
+html{ scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+
+body{
+  margin: 0;
+  font-family: var(--texte);
+  background: var(--vert);
+  color: var(--creme);
+  line-height: 1.6;
+  font-size: 1rem;
+  -webkit-font-smoothing: antialiased;
+}
+
+img, svg{ display: block; max-width: 100%; }
+a{ color: inherit; }
+ul{ list-style: none; margin: 0; padding: 0; }
+h1, h2{ margin: 0; font-weight: 800; font-family: var(--titre); line-height: 1.02; letter-spacing: -0.02em; overflow-wrap: break-word; }
+p{ margin: 0; }
+
+::selection{ background: var(--ambre); color: var(--vert); }
+
+.saut{
+  position: absolute; left: -9999px; top: 0; z-index: 3000;
+  background: var(--ambre); color: var(--vert);
+  padding: 12px 18px; font-weight: 700; text-decoration: none; border-radius: 0 0 10px 0;
+}
+.saut:focus{ left: 0; }
+
+:focus-visible{ outline: 3px solid var(--ambre); outline-offset: 3px; border-radius: 4px; }
+
+/* ------------------------------------------------------------------ En-tête */
+.entete{
+  position: fixed; inset: 0 0 auto 0; z-index: 900;
+  background: rgba(20,48,31,.88);
+  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(255,247,234,.10);
+}
+.entete-in{
+  max-width: 1240px; margin-inline: auto;
+  min-height: var(--h-entete);
+  padding: 8px 16px;
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+}
+.marque{ display: flex; align-items: center; gap: 9px; text-decoration: none; min-width: 0; }
+.marque-chapeau{ width: 22px; height: 22px; flex-shrink: 0; }
+.marque-nom{
+  font-family: var(--titre); font-weight: 600; font-size: .74rem;
+  letter-spacing: .005em; color: var(--creme); line-height: 1.15;
+}
+.pastille-tel{
+  display: inline-flex; align-items: center; gap: 7px; flex-shrink: 0;
+  background: var(--ambre); color: var(--vert);
+  padding: 9px 14px; border-radius: 100px;
+  font-weight: 700; font-size: .8rem; text-decoration: none; white-space: nowrap;
+  transition: transform .18s ease, background .18s ease;
+}
+.pastille-tel:hover{ background: #FFC94D; transform: translateY(-1px); }
+
+@media (min-width: 560px){
+  .marque-nom{ font-size: .9rem; }
+  .marque-chapeau{ width: 26px; height: 26px; }
+  .pastille-tel{ font-size: .88rem; padding: 10px 17px; }
+  .entete-in{ padding: 10px 22px; }
+}
+
+/* ------------------------------------------------------- Structure des écrans */
+main{ position: relative; z-index: 0; display: block; }
+
+.ecran{
+  position: relative;
+  min-height: 100svh;                 /* jamais 100vh : la barre mobile fausse tout */
+  display: grid; align-items: center;
+  padding-block: calc(var(--h-entete) + 34px) 56px;
+  overflow-x: clip;
+  scroll-margin-top: var(--h-entete);
+}
+.ecran-in{
+  position: relative; z-index: 2;
+  width: 100%; max-width: 1240px; margin-inline: auto;
+  padding-left: var(--fil-w); padding-right: var(--marge-d);
+}
+
+.ecran--vert{   background: var(--vert);   color: var(--creme); }
+.ecran--creme{  background: var(--creme);  color: var(--vert);  }
+.ecran--soleil{ background: var(--soleil); color: var(--vert);  }
+.ecran--photo{  background: var(--vert);   color: var(--creme); }
+
+/* Le liseré ambre qui sépare deux écrans : une couture, pas une bordure. */
+.ecran + .ecran::before{
+  content: ''; position: absolute; inset: 0 0 auto 0; height: 2px;
+  background: linear-gradient(90deg, var(--ambre) 0 34%, transparent 34%);
+  opacity: .55;
+}
+
+/* -------------------------------------------------------------- Fonds photo */
+.fond{ position: absolute; inset: 0; z-index: 0; overflow: hidden; }
+.fond img{ width: 100%; height: 100%; object-fit: cover; }
+.voile{
+  position: absolute; inset: 0; display: block;
+  background:
+    linear-gradient(96deg, rgba(12,30,19,.95) 0%, rgba(12,30,19,.86) 42%, rgba(12,30,19,.58) 78%, rgba(12,30,19,.48) 100%),
+    linear-gradient(180deg, rgba(12,30,19,.55) 0%, rgba(12,30,19,.20) 40%, rgba(12,30,19,.70) 100%);
+}
+.voile--heros{
+  background:
+    linear-gradient(96deg, rgba(12,30,19,.94) 0%, rgba(12,30,19,.84) 46%, rgba(12,30,19,.50) 82%, rgba(12,30,19,.40) 100%),
+    linear-gradient(180deg, rgba(12,30,19,.62) 0%, rgba(12,30,19,.24) 38%, rgba(12,30,19,.76) 100%);
+}
+
+/* ------------------------------------------------------------- Typographies */
+.surtitre{
+  font-size: .72rem; font-weight: 700; letter-spacing: .17em; text-transform: uppercase;
+  color: var(--ambre); margin-bottom: 18px;
+}
+.titre-manifeste{ font-size: clamp(1.95rem, 8.2vw, 4.2rem); }
+.titre-manifeste em{ font-style: normal; color: var(--ambre); }
+.ecran--creme .titre-manifeste em,
+.ecran--soleil .titre-manifeste em{ color: var(--rouge); }
+
+.titre-grand{ font-size: clamp(1.7rem, 7vw, 3.4rem); }
+/* 13,4 vw : mesuré le 26 août 2026 sur 393 px, « Musique » occupe alors
+   284 px pour 311 px disponibles. Au-delà, le mot touche la marge. */
+.mot-geant{ font-size: clamp(2.7rem, 13.4vw, 6.8rem); letter-spacing: -0.035em; }
+
+.numero{
+  font-family: var(--titre); font-weight: 800;
+  font-size: .95rem; letter-spacing: .22em;
+  color: var(--rouge); margin-bottom: 12px;
+}
+.ecran--vert .numero, .ecran--photo .numero{ color: var(--ambre); }
+
+.phrase{
+  margin-top: 20px; max-width: 30ch;
+  font-size: clamp(1.02rem, 3.6vw, 1.35rem); font-weight: 500; line-height: 1.55;
+  color: var(--clair);
+}
+.ecran--creme .phrase, .ecran--soleil .phrase{ color: var(--sombre); }
+
+/* ------------------------------------------------------------------ Boutons */
+.actions{ display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+.btn{
+  display: inline-flex; align-items: center; justify-content: center;
+  padding: 15px 26px; border-radius: 100px;
+  font-family: var(--texte); font-weight: 700; font-size: .96rem;
+  text-decoration: none; text-align: center;
+  border: 2px solid transparent; white-space: normal;
+  transition: transform .18s ease, background .18s ease, color .18s ease, border-color .18s ease;
+}
+.btn--plein{ background: var(--ambre); color: var(--vert); }
+.btn--plein:hover{ background: #FFC94D; }
+.btn--ligne{ border-color: rgba(255,247,234,.55); color: var(--creme); }
+.btn--ligne:hover{ background: rgba(255,247,234,.14); }
+.btn--sombre{ border-color: rgba(20,48,31,.4); color: var(--vert); }
+.btn--sombre:hover{ background: rgba(20,48,31,.08); }
+.btn--grand{ font-size: 1.08rem; padding: 17px 32px; letter-spacing: .01em; }
+.btn--mini{
+  margin-top: 10px; padding: 10px 18px; font-size: .84rem;
+  background: rgba(255,247,234,.14); color: var(--creme);
+  border-color: rgba(255,247,234,.4);
+}
+.btn--mini:hover{ background: rgba(255,247,234,.26); }
+.btn:hover{ transform: translateY(-2px); }
+.btn:active{ transform: scale(.975); }
+
+@media (max-width: 419px){
+  .actions{ flex-direction: column; align-items: stretch; }
+  .actions .btn{ width: 100%; }
+}
+
+/* ---------------------------------------------------------------- Le héros */
+/* La flèche est remontée : la barre de démo, fixée en bas de l'écran, mange
+   les 90 derniers pixels sur un téléphone (constaté le 26 août 2026). */
+.descendre{
+  position: absolute; left: 50%; bottom: 104px; z-index: 3;
+  transform: translateX(-50%);
+  display: grid; place-items: center;
+  width: 44px; height: 44px; border-radius: 100px;
+  color: var(--creme); background: rgba(255,247,234,.12);
+  border: 1px solid rgba(255,247,234,.3);
+}
+.descendre:hover{ background: rgba(255,247,234,.24); }
+@media (min-width: 700px){ .descendre{ bottom: 66px; } }
+
+/* ------------------------------------------------------- Les deux cours */
+.deux-cours{ display: flex; gap: 14px; margin-top: 34px; max-width: 320px; }
+.cour{
+  flex: 1; height: 76px; border-radius: 16px;
+  border: 2px solid rgba(20,48,31,.32);
+  background:
+    radial-gradient(circle at 50% 50%, rgba(20,48,31,.20) 1.6px, transparent 1.7px) 0 0 / 13px 13px,
+    rgba(255,182,39,.26);
+}
+.cour:last-child{ background:
+    radial-gradient(circle at 50% 50%, rgba(20,48,31,.20) 1.6px, transparent 1.7px) 6px 6px / 13px 13px,
+    rgba(101,176,118,.34); }
+
+/* ------------------------------------------------------------- Adresses */
+.adresses{ margin-top: 30px; display: grid; gap: 24px; }
+.adresses li{
+  border-left: 3px solid var(--ambre);
+  padding-left: 16px;
+}
+.adresse-ligne{ display: block; font-family: var(--titre); font-weight: 600; font-size: 1.02rem; line-height: 1.3; }
+.adresse-ville{ display: block; margin-top: 5px; font-size: .9rem; color: var(--clair); }
+
+@media (min-width: 760px){
+  .adresses{ grid-template-columns: 1fr 1fr; gap: 30px; }
+}
+
+/* -------------------------------------------------------------- Les chiffres */
+.stats{ margin-top: 36px; display: grid; gap: 26px; }
+.stat{ border-top: 2px solid rgba(255,182,39,.4); padding-top: 14px; }
+.stat-nb{
+  display: block; font-family: var(--titre); font-weight: 800;
+  font-size: clamp(2.6rem, 12vw, 4.6rem); line-height: 1;
+  color: var(--ambre); font-variant-numeric: tabular-nums; letter-spacing: -0.03em;
+}
+.stat-lb{ display: block; margin-top: 8px; font-size: .95rem; font-weight: 500; color: var(--clair); }
+.etoiles{ display: flex; gap: 4px; margin-top: 10px; color: var(--ambre); }
+.etoiles svg{ width: 17px; height: 17px; }
+
+.rappel{
+  margin-top: 26px; font-size: .88rem; font-weight: 500; color: var(--sombre);
+  max-width: 30ch; line-height: 1.7;
+}
+
+@media (min-width: 620px){
+  .stats{ grid-template-columns: repeat(3, 1fr); gap: 22px; }
+}
+
+/* ------------------------------------------------------------------ Le fil */
+.fil{
+  position: absolute; top: 0; bottom: 0; z-index: 5;
+  left: max(0px, calc((100% - 1240px) / 2));
+  width: var(--fil-w);
+  pointer-events: none;
+}
+.fil-svg{ width: 100%; height: 100%; overflow: visible; }
+.fil-gaine{ stroke: rgba(255,247,234,.42); stroke-width: 9; stroke-linecap: round; }
+.fil-trait{ stroke: var(--rouge); stroke-width: 3.5; stroke-linecap: round; }
+.fil-tete{
+  position: absolute; top: 0; left: 0; width: 30px; height: 30px;
+  margin: -15px 0 0 -15px; opacity: 0;
+  filter: drop-shadow(0 3px 6px rgba(0,0,0,.35));
+}
+.fil-noeud{
+  position: absolute; width: 15px; height: 15px; margin: -7.5px 0 0 -7.5px;
+  border-radius: 100px; background: var(--creme);
+  border: 3px solid var(--rouge);
+  transform: scale(.7); opacity: .55;
+  transition: transform .4s cubic-bezier(.16,1,.3,1), opacity .4s ease, background .4s ease;
+}
+.fil-noeud.allume{ transform: scale(1); opacity: 1; background: var(--ambre); }
+
+@media (min-width: 700px){
+  .fil-gaine{ stroke-width: 12; }
+  .fil-trait{ stroke-width: 4.5; }
+  .fil-tete{ width: 38px; height: 38px; margin: -19px 0 0 -19px; }
+  .fil-noeud{ width: 19px; height: 19px; margin: -9.5px 0 0 -9.5px; }
+}
+
+/* ------------------------------------------------------------------- Pied */
+.pied{
+  position: relative; z-index: 1;
+  background: var(--vert-2); color: var(--clair);
+  padding: 46px 0 40px; font-size: .9rem;
+  border-top: 2px solid rgba(255,182,39,.35);
+  overflow-x: clip;
+}
+.pied-in{
+  max-width: 1240px; margin-inline: auto;
+  padding-left: var(--fil-w); padding-right: var(--marge-d);
+  display: grid; gap: 22px;
+}
+.pied-bloc p{ margin: 0 0 5px; }
+.pied-nom{ font-family: var(--titre); font-weight: 600; font-size: 1rem; color: var(--creme); }
+.pied-bloc a{ color: var(--ambre); font-weight: 700; text-decoration: none; }
+.pied-bloc a:hover{ text-decoration: underline; }
+.pied-note{
+  margin: 0; padding-top: 18px; font-size: .82rem; color: #9DB3A3;
+  border-top: 1px solid rgba(255,247,234,.12);
+}
+
+@media (min-width: 760px){
+  .pied-in{ grid-template-columns: 1fr 1fr; }
+  .pied-note{ grid-column: 1 / -1; }
+}
+
+/* =========================================================================
+   Animations — tout ce bloc est neutralisé par prefers-reduced-motion,
+   le fil compris (le JS ne pose alors ni tracé progressif ni chapeau).
+   ========================================================================= */
+@media (prefers-reduced-motion: reduce){
+  html{ scroll-behavior: auto; }
+  *, *::before, *::after{
+    animation-duration: .001ms !important; animation-iteration-count: 1 !important;
+    transition-duration: .001ms !important;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference){
+  @keyframes monte{ from{ opacity: 0; transform: translateY(22px); } to{ opacity: 1; transform: none; } }
+  @keyframes ken{ from{ transform: scale(1.04); } to{ transform: scale(1.13); } }
+  @keyframes flotte{ 0%,100%{ transform: translate(-50%, 0); } 50%{ transform: translate(-50%, 7px); } }
+
+  .anim-on .reveal{ opacity: 0; }
+  .anim-on .reveal.est-vu{ animation: monte .85s cubic-bezier(.16,1,.3,1) both; }
+
+  .fond img{ animation: ken 30s ease-in-out infinite alternate; will-change: transform; }
+  .descendre{ animation: flotte 2.4s ease-in-out infinite; }
+
+  .btn{ position: relative; overflow: hidden; }
+  .btn::after{
+    content: ''; position: absolute; top: 0; bottom: 0; left: -70%; width: 45%;
+    transform: skewX(-18deg); pointer-events: none;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,.38), transparent);
+    transition: left .55s ease;
+  }
+  .btn:hover::after{ left: 120%; }
+}

@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Académie éducative Les Lutins Joyeux — Garderie privée à Montréal</title>
+<meta name="description" content="Académie éducative Les Lutins Joyeux, garderie privée non subventionnée à Montréal : 60 places, deux installations (boulevard Perras et avenue André-Ampère), karaté, danse, musique et cuisine, deux cours extérieures. 5,0 étoiles sur 13 avis Google. (514) 791-7565.">
+<meta property="og:title" content="Académie éducative Les Lutins Joyeux — Garderie privée à Montréal">
+<meta property="og:description" content="60 places, deux installations, deux cours extérieures. Karaté, danse, musique et cuisine. 5,0 étoiles sur 13 avis Google.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_CA">
+<meta property="og:image" content="images/heros.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#14301F">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2314301F'/%3E%3Cpath d='M16 5 25 24H7z' fill='%23E4573D'/%3E%3Crect x='5.5' y='23.5' width='21' height='4.5' rx='2.25' fill='%23FFF7EA'/%3E%3Ccircle cx='16' cy='6' r='2.6' fill='%23FFF7EA'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script>
+  /* Posé avant le rendu : sans lui, les blocs qui doivent apparaître au
+     défilement seraient d'abord invisibles chez quelqu'un qui refuse les
+     animations — ou si le JS ne se charge jamais. */
+  (function(){
+    var d = document.documentElement;
+    var r = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var ok = !r && ('IntersectionObserver' in window);
+    d.className += ok ? ' anim-on' : ' anim-off';
+    /* Filet de sécurité : si js/script.js ne se charge jamais, on remet tout
+       le texte visible au lieu de laisser une page blanche. */
+    if (ok) { setTimeout(function(){
+      if (!d.getAttribute('data-pret')) { d.className = d.className.replace(/\banim-on\b/, 'anim-off'); }
+    }, 2500); }
+  })();
+</script>
+</head>
+<body>
+
+<a class="saut" href="#haut">Aller au contenu</a>
+
+<header class="entete">
+  <div class="entete-in">
+    <a class="marque" href="#haut">
+      <svg class="marque-chapeau" viewBox="0 0 32 32" aria-hidden="true">
+        <path d="M16 2.5 26 23H6z" fill="#E4573D"/>
+        <rect x="4.5" y="22.5" width="23" height="5" rx="2.5" fill="#FFF7EA"/>
+        <circle cx="16" cy="3.5" r="3" fill="#FFF7EA"/>
+      </svg>
+      <span class="marque-nom">Les Lutins Joyeux</span>
+    </a>
+    <a class="pastille-tel" href="tel:+15147917565">
+      <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6.6 10.8c1.4 2.8 3.8 5.2 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.9 21 3 13.1 3 3c0-.6.4-1 1-1h3.4c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.4 0 .8-.2 1L6.6 10.8Z" fill="currentColor"/></svg>
+      <span>(514) 791-7565</span>
+    </a>
+  </div>
+</header>
+
+<main id="haut">
+
+  <!-- Le fil du lutin : tracé en JS aux dimensions réelles de la page,
+       il avance au défilement et relie les quatre activités. -->
+  <div class="fil" id="fil" aria-hidden="true">
+    <svg class="fil-svg" id="filSvg" preserveAspectRatio="xMidYMin meet">
+      <path class="fil-gaine" id="filGaine" fill="none"></path>
+      <path class="fil-trait" id="filTrait" fill="none"></path>
+    </svg>
+    <div class="fil-tete" id="filTete">
+      <svg viewBox="0 0 32 32" aria-hidden="true">
+        <path d="M16 2.5 26 23H6z" fill="#E4573D"/>
+        <rect x="4.5" y="22.5" width="23" height="5" rx="2.5" fill="#FFF7EA"/>
+        <circle cx="16" cy="3.5" r="3" fill="#FFF7EA"/>
+      </svg>
+    </div>
+  </div>
+
+  <!-- ÉCRAN 1 — l'enseigne -->
+  <section class="ecran ecran--photo ecran--heros" id="heros">
+    <div class="fond">
+      <img src="images/heros.jpg" alt="La salle de mouvement de la garderie : tapis de sol et modules de motricité" width="1600" height="893" fetchpriority="high" decoding="async">
+      <span class="voile voile--heros" aria-hidden="true"></span>
+    </div>
+    <div class="ecran-in">
+      <p class="surtitre reveal">Garderie privée · Rivière-des-Prairies, Montréal</p>
+      <h1 class="titre-manifeste reveal">Académie éducative<br><em>Les Lutins Joyeux</em></h1>
+      <p class="phrase reveal">60 places, deux installations, quatre passions.</p>
+      <div class="actions reveal">
+        <a class="btn btn--plein" href="tel:+15147917565">Appeler la garderie</a>
+        <a class="btn btn--ligne" href="#karate">Voir les activités</a>
+      </div>
+    </div>
+    <a class="descendre" href="#manifeste" aria-label="Descendre d'un écran">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+  </section>
+
+  <!-- ÉCRAN 2 — le manifeste -->
+  <section class="ecran ecran--vert" id="manifeste">
+    <div class="ecran-in">
+      <h2 class="titre-manifeste reveal">Ici, on apprend<br>avec <em>tout le corps</em>.</h2>
+      <p class="phrase reveal">Quatre activités, deux cours extérieures, 60 places.</p>
+    </div>
+  </section>
+
+  <!-- ÉCRAN 3 — karaté -->
+  <section class="ecran ecran--creme" id="karate" data-ancre>
+    <div class="ecran-in">
+      <p class="numero reveal">01</p>
+      <h2 class="mot-geant reveal">Karaté</h2>
+      <p class="phrase reveal">Se tenir droit. Saluer. Recommencer.</p>
+    </div>
+  </section>
+
+  <!-- ÉCRAN 4 — danse -->
+  <section class="ecran ecran--vert" id="danse" data-ancre>
+    <div class="ecran-in">
+      <p class="numero reveal">02</p>
+      <h2 class="mot-geant reveal">Danse</h2>
+      <p class="phrase reveal">Le corps trouve son rythme, puis l'invente.</p>
+    </div>
+  </section>
+
+  <!-- ÉCRAN 5 — musique -->
+  <section class="ecran ecran--photo" id="musique" data-ancre>
+    <div class="fond">
+      <img src="images/musique.jpg" alt="Le coin musique : xylophone, tambourins et maracas" width="1600" height="1073" loading="lazy" decoding="async">
+      <span class="voile" aria-hidden="true"></span>
+    </div>
+    <div class="ecran-in">
+      <p class="numero reveal">03</p>
+      <h2 class="mot-geant reveal">Musique</h2>
+      <p class="phrase reveal">Un tambourin suffit pour que tout le monde écoute.</p>
+    </div>
+  </section>
+
+  <!-- ÉCRAN 6 — cuisine -->
+  <section class="ecran ecran--creme" id="cuisine" data-ancre>
+    <div class="ecran-in">
+      <p class="numero reveal">04</p>
+      <h2 class="mot-geant reveal">Cuisine</h2>
+      <p class="phrase reveal">On mesure, on mélange, on goûte ce qu'on a fait.</p>
+    </div>
+  </section>
+
+  <!-- ÉCRAN 7 — les cours extérieures -->
+  <section class="ecran ecran--soleil" id="cours">
+    <div class="ecran-in">
+      <h2 class="titre-grand reveal">Deux cours<br>extérieures</h2>
+      <p class="phrase reveal">De la place pour courir, dehors.</p>
+      <div class="deux-cours reveal" aria-hidden="true">
+        <span class="cour"></span>
+        <span class="cour"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ÉCRAN 8 — les deux installations -->
+  <section class="ecran ecran--photo" id="installations">
+    <div class="fond">
+      <img src="images/entree.jpg" alt="Le hall d'entrée : crochets à hauteur d'enfant et petits souliers alignés" width="1600" height="1073" loading="lazy" decoding="async">
+      <span class="voile" aria-hidden="true"></span>
+    </div>
+    <div class="ecran-in">
+      <h2 class="titre-grand reveal">Deux<br>installations</h2>
+      <ul class="adresses reveal">
+        <li>
+          <span class="adresse-ligne">10500, boulevard Perras</span>
+          <span class="adresse-ville">Montréal (Rivière-des-Prairies) H1C 2H7</span>
+          <a class="btn btn--mini" href="https://www.google.com/maps/search/?api=1&amp;query=10500%20Boulevard%20Perras%2C%20Montr%C3%A9al%2C%20QC%20H1C%202H7" target="_blank" rel="noopener">Voir la carte</a>
+        </li>
+        <li>
+          <span class="adresse-ligne">8035, avenue André-Ampère</span>
+          <span class="adresse-ville">Montréal</span>
+          <a class="btn btn--mini" href="https://www.google.com/maps/search/?api=1&amp;query=8035%20Avenue%20Andr%C3%A9-Amp%C3%A8re%2C%20Montr%C3%A9al%2C%20QC" target="_blank" rel="noopener">Voir la carte</a>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ÉCRAN 9 — les chiffres -->
+  <section class="ecran ecran--vert" id="chiffres">
+    <div class="ecran-in">
+      <h2 class="titre-grand reveal">Les chiffres</h2>
+      <div class="stats reveal">
+        <div class="stat">
+          <span class="stat-nb" data-fin="60" data-dec="0">60</span>
+          <span class="stat-lb">places</span>
+        </div>
+        <div class="stat">
+          <span class="stat-nb" data-fin="5" data-dec="1">5,0</span>
+          <span class="stat-lb">étoiles sur Google</span>
+          <span class="etoiles" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="m12 2.6 2.9 5.9 6.5.9-4.7 4.6 1.1 6.4-5.8-3-5.8 3 1.1-6.4L2.6 9.4l6.5-.9z" fill="currentColor"/></svg>
+            <svg viewBox="0 0 24 24"><path d="m12 2.6 2.9 5.9 6.5.9-4.7 4.6 1.1 6.4-5.8-3-5.8 3 1.1-6.4L2.6 9.4l6.5-.9z" fill="currentColor"/></svg>
+            <svg viewBox="0 0 24 24"><path d="m12 2.6 2.9 5.9 6.5.9-4.7 4.6 1.1 6.4-5.8-3-5.8 3 1.1-6.4L2.6 9.4l6.5-.9z" fill="currentColor"/></svg>
+            <svg viewBox="0 0 24 24"><path d="m12 2.6 2.9 5.9 6.5.9-4.7 4.6 1.1 6.4-5.8-3-5.8 3 1.1-6.4L2.6 9.4l6.5-.9z" fill="currentColor"/></svg>
+            <svg viewBox="0 0 24 24"><path d="m12 2.6 2.9 5.9 6.5.9-4.7 4.6 1.1 6.4-5.8-3-5.8 3 1.1-6.4L2.6 9.4l6.5-.9z" fill="currentColor"/></svg>
+          </span>
+        </div>
+        <div class="stat">
+          <span class="stat-nb" data-fin="13" data-dec="0">13</span>
+          <span class="stat-lb">avis Google</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ÉCRAN 10 — venir voir -->
+  <section class="ecran ecran--creme" id="contact">
+    <div class="ecran-in">
+      <h2 class="titre-manifeste reveal">Venez voir.</h2>
+      <p class="phrase reveal">Le plus simple, c'est le téléphone.</p>
+      <div class="actions reveal">
+        <a class="btn btn--plein btn--grand" href="tel:+15147917565">(514) 791-7565</a>
+        <a class="btn btn--ligne btn--sombre" href="https://www.google.com/maps/search/?api=1&amp;query=10500%20Boulevard%20Perras%2C%20Montr%C3%A9al%2C%20QC%20H1C%202H7" target="_blank" rel="noopener">Voir la carte</a>
+      </div>
+      <p class="rappel reveal">10500, boulevard Perras · 8035, avenue André-Ampère</p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="pied">
+  <div class="pied-in">
+    <div class="pied-bloc">
+      <p class="pied-nom">Académie éducative Les Lutins Joyeux</p>
+      <p>Garderie privée non subventionnée · 60 places</p>
+    </div>
+    <div class="pied-bloc">
+      <p>10500, boulevard Perras, Montréal (Rivière-des-Prairies) H1C 2H7</p>
+      <p>8035, avenue André-Ampère, Montréal</p>
+      <p><a href="tel:+15147917565">(514) 791-7565</a></p>
+    </div>
+    <p class="pied-note">Ce site est une démonstration préparée par Vaelor Design — rien n'est engagé.</p>
+  </div>
+</footer>
+
+<script>
+  window.VAELOR_DEMO = { entreprise: "Académie éducative Les Lutins Joyeux", expire: "2026-10-15" };
+</script>
+<script src="protection-demo.js"></script>
+<script src="js/script.js"></script>
+</body>
+</html>
